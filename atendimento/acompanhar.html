@@ -47,7 +47,7 @@
   }
   window.CVH_SERVIDOR = { api: API, chamar: chamar, arquivo: arquivo };
   // versão nova publicada: aparece um aviso pequeno, lá em cima, para recarregar (o app aberto não troca sozinho de versão)
-  var VERSAO = '20261201001317';
+  var VERSAO = '20261201001532';
   // o app instalado no iPhone às vezes recarrega a página guardada: abre o endereço com a versão nova no fim, que obriga a buscar de novo
   function recarregar(v) { try { var u = new URL(location.href); u.searchParams.set('atualizado', v); location.replace(u.toString()); } catch (e) { location.reload(); } }
   if (q.get('atualizado')) { try { var u0 = new URL(location.href); u0.searchParams.delete('atualizado'); history.replaceState(history.state, '', u0.toString()); } catch (e) {} }
@@ -405,7 +405,7 @@ const hora = (iso) => { if (!iso) return ""; const d = new Date(iso); return isN
 const T = new URLSearchParams(location.search).get("p") || "";
 const srv = (fn, ...a) => window.CVH_SERVIDOR.chamar(fn, a);
 async function abrir() {
-  let r; try { r = await srv("acompDados", T); } catch (e) { $("#app").innerHTML = '<h1>Pedido CVH</h1><div class="cx"><p class="erro">' + esc(e.message || e) + "</p></div>"; return; }
+  let r; try { r = await srv("acompDados", T); } catch (e) { const fim = /^Atendimento conclu/.test(String(e.message || e)); $("#app").innerHTML = '<h1>Pedido CVH</h1><div class="cx"><p class="' + (fim ? "" : "erro") + '"' + (fim ? ' style="font-weight:700;color:var(--vinho,#5F130F)"' : "") + '>' + esc(fim ? "Atendimento concluído ✓" : e.message || e) + "</p>" + (fim ? '<p style="margin:6px 0 0">Este link foi encerrado. Obrigado por acompanhar com o CVH.</p>' : "") + "</div>"; return; }
   const P = r.passos || [], ult = P.reduce((i, x, k) => (x.em || x.pulado ? k : i), -1), fim = r.fim != null ? r.fim : ["concluido", "entregue", "cancelado"].includes(r.etapa);
   const li = (x, k) => { const cls = x.k === "cancelado" ? "cancel" : x.em || x.pulado ? "feito" : !fim && k === ult + 1 ? "atual" : "";
     return '<li class="' + cls + '"><i></i><b>' + esc(x.t) + "</b><small>" + (x.em ? esc(hora(x.em)) : x.pulado ? "" : cls === "atual" ? (x.prev ? "previsão " + esc(hora(x.prev)) : "próxima etapa") : "") + "</small></li>"; };
