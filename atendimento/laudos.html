@@ -47,7 +47,7 @@
   }
   window.CVH_SERVIDOR = { api: API, chamar: chamar, arquivo: arquivo };
   // versão nova publicada: aparece um aviso pequeno, lá em cima, para recarregar (o app aberto não troca sozinho de versão)
-  var VERSAO = '20261202203655';
+  var VERSAO = '20261202203948';
   // o app instalado no iPhone às vezes recarrega a página guardada: abre o endereço com a versão nova no fim, que obriga a buscar de novo
   function recarregar(v) { try { var u = new URL(location.href); u.searchParams.set('atualizado', v); location.replace(u.toString()); } catch (e) { location.reload(); } }
   if (q.get('atualizado')) { try { var u0 = new URL(location.href); u0.searchParams.delete('atualizado'); history.replaceState(history.state, '', u0.toString()); } catch (e) {} }
@@ -390,7 +390,7 @@ const $ = (q) => document.querySelector(q), esc = (t) => String(t == null ? "" :
 const Q = new URLSearchParams(location.search), K = Q.get("l") || "", C = Q.get("c") || "";
 const srv = (fn, ...a) => window.CVH_SERVIDOR.chamar(fn, a);
 const quando = (iso) => { const d = new Date(iso); if (isNaN(d)) return ""; const p = (n) => String(n).padStart(2, "0"); return p(d.getDate()) + "/" + p(d.getMonth() + 1) + " às " + d.getHours() + "h" + (d.getMinutes() ? p(d.getMinutes()) : ""); };
-const rod = '<p class="rod">CVH · Centro Veterinário de Hemoterapia · Brasília, DF</p>';
+const rod = '<p class="rod">CVH · Centro Veterinário de Hemoterapia · Brasília, DF<br>© ' + new Date().getFullYear() + ' CVH · Todos os direitos reservados</p>';
 let L = null, msg = "", errado = false;
 function pdf(id, t, c) { return '<a class="btn' + (c ? ' ' + c : '') + '" href="' + esc(window.CVH_SERVIDOR.arquivo(id) + "&lr=" + K) + '" target="_blank" rel="noopener">' + t + "</a>"; }
 function pintar() {
