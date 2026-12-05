@@ -57,7 +57,7 @@
   }
   window.CVH_SERVIDOR = { api: API, chamar: chamar, arquivo: arquivo };
   // versão nova publicada: aparece um aviso pequeno, lá em cima, para recarregar (o app aberto não troca sozinho de versão)
-  var VERSAO = '20261205190227';
+  var VERSAO = '20261205191534';
   // o app instalado no iPhone às vezes recarrega a página guardada: abre o endereço com a versão nova no fim, que obriga a buscar de novo
   function recarregar(v) { try { var u = new URL(location.href); u.searchParams.set('atualizado', v); location.replace(u.toString()); } catch (e) { location.reload(); } }
   if (q.get('atualizado')) { try { var u0 = new URL(location.href); u0.searchParams.delete('atualizado'); history.replaceState(history.state, '', u0.toString()); } catch (e) {} }
@@ -679,6 +679,9 @@ function topo(comMsg) {
     '<div class="cx"><div class="pac">' + esc(O.paciente || "Paciente") + (comMsg && O.msgCalculo ? "" : "<small>" + esc([O.esp, O.peso ? O.peso + " kg" : "", O.volume ? "concentrado de hemácias, " + Math.round(O.volume) + " mL" : ""].filter(Boolean).join(" · ")) + "</small>") + "</div>" +
     (comMsg && O.msgCalculo ? '<p style="white-space:pre-wrap;font-size:14.5px;margin:10px 0 0">' + esc(O.msgCalculo) + "</p>" : "") + "</div>";
 }
+// sábado: o atendimento do CVH encerra às 17h, e a amostra só é recebida até esse horário (dia pelo horário de Brasília)
+const ehSabado = () => new Date(Date.now() - 3 * 36e5).getUTCDay() === 6;
+const avisoSabado = () => ehSabado() ? '<p class="aviso" style="margin:0 0 12px"><b>Aos sábados, só recebemos a amostra até as 17h.</b> O atendimento do CVH encerra às 17h.</p>' : "";
 function pintarOrcamento() {
   const comTeste = ["tipagem", "prova", "coombs"].some((k) => M.has(k));
   const linha = (x) => {
@@ -698,7 +701,7 @@ function pintarOrcamento() {
     return '<div class="it' + (on ? "" : " off") + '"><input type="checkbox" data-a="ck" data-v="' + x.k + '"' + (on ? " checked" : "") + (x.fixo ? " disabled" : "") + '><div class="t"><b>' + esc(x.pergunta || x.nome) + "</b>" + (x.pergunta ? "<small>" + esc(x.nome) + "</small>" : "") + (nota ? "<small>" + esc(nota) + "</small>" : "") + (x.k === "transporte" && x.semEndereco && !trCalc() ? '<button class="btn mini" data-a="taxa">Calcular a taxa de transporte</button>' : "") + '</div><div class="v">' + ((x.k === "transporte" || x.k === "transpCamara") && x.semEndereco ? (trCalc() ? "calculando…" : "a calcular") : R$(v)) + "</div></div>";
   };
   const itens = O.itens.filter((x) => x.k !== "equipo" && x.k !== "desconto").map(linha).join("") + O.itens.filter((x) => x.k === "equipo").map(linha).join("") + O.itens.filter((x) => x.k === "desconto").map(linha).join("");
-  return topo(true) + '<div class="cx"><h2>O que está incluído</h2>' + itens +
+  return topo(true) + avisoSabado() + '<div class="cx"><h2>O que está incluído</h2>' + itens +
     (O.semTestes ? caixaTermo() : "") +
     '<div class="tot"><span>Total</span><span>' + R$(total()) + "</span></div>" +
     (descValor() > 0 ? '<p style="font-size:13.5px;color:var(--tinta2);margin:6px 0 0">No Pix, com desconto de ' + R$(descValor()) + ', fica ' + R$(pixValor(total())) + ".</p>" : "") + "</div>" +
@@ -793,7 +796,7 @@ function pintarCadastro() {
 }
 function pintarPagamento() {
   const t = O.resposta.total || total();
-  return topo() + '<div class="cx"><h2>Orçamento aceito ✓</h2><p style="margin:0;font-size:14.5px">Agora escolha como vai pagar. O pagamento é feito antes de o CVH buscar a amostra.</p>' + '<p class="aviso">O pagamento não é feito dentro deste link. O Pix vai para a chave CNPJ do CVH, que aparece aqui. O crédito em até 3 vezes é pago no banco Stone, por um botão que aparece aqui ' + (O.linkBancoPronto ? "assim que você escolher o crédito" : "assim que o CVH gerar o link de pagamento") + '.</p>' +
+  return topo() + avisoSabado() + '<div class="cx"><h2>Orçamento aceito ✓</h2><p style="margin:0;font-size:14.5px">Agora escolha como vai pagar. O pagamento é feito antes de o CVH buscar a amostra.</p>' + '<p class="aviso">O pagamento não é feito dentro deste link. O Pix vai para a chave CNPJ do CVH, que aparece aqui. O crédito em até 3 vezes é pago no banco Stone, por um botão que aparece aqui ' + (O.linkBancoPronto ? "assim que você escolher o crédito" : "assim que o CVH gerar o link de pagamento") + '.</p>' +
     '<div class="tot"><span>Total</span><span>' + R$(t) + "</span></div></div>" +
     '<div class="bts"><button class="btn" data-a="pix">Pix · ' + R$(pixValor(t)) + (descValor() > 0 ? '<br><small style="font-weight:600">desconto de ' + R$(descValor()) + '</small>' : "") + '</button><button class="btn sec" data-a="credito">Crédito em 3 vezes<br><small style="font-weight:600">3 × ' + R$(t / 3) + "</small></button></div>" +
     '<div class="bts" style="grid-template-columns:1fr"><button class="btn sec" data-a="misto">Parte no Pix e parte no crédito</button></div>' +
