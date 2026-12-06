@@ -57,7 +57,7 @@
   }
   window.CVH_SERVIDOR = { api: API, chamar: chamar, arquivo: arquivo };
   // versão nova publicada: aparece um aviso pequeno, lá em cima, para recarregar (o app aberto não troca sozinho de versão)
-  var VERSAO = '20261206154513';
+  var VERSAO = '20261206160702';
   // o app instalado no iPhone às vezes recarrega a página guardada: abre o endereço com a versão nova no fim, que obriga a buscar de novo
   function recarregar(v) { try { var u = new URL(location.href); u.searchParams.set('atualizado', v); location.replace(u.toString()); } catch (e) { location.reload(); } }
   if (q.get('atualizado')) { try { var u0 = new URL(location.href); u0.searchParams.delete('atualizado'); history.replaceState(history.state, '', u0.toString()); } catch (e) {} }
@@ -681,7 +681,8 @@ function pintar() {
       (C.temDiag ? '<label>' + (C.temDiag === "sim" ? "Diagnóstico" : "Suspeita clínica") + '</label><input data-c="diagnostico" value="' + esc(C.diagnostico) + '" placeholder="' + (C.temDiag === "sim" ? "Ex.: anemia hemolítica imunomediada" : "Ex.: suspeita de hemoparasitose") + '">' : "") +
       (labs.length ? '<div class="dd" style="margin-top:10px">' + labs.map(([k, t, un]) => '<div><span>' + t + " (" + un + ')</span><input data-lab="' + k + '" inputmode="decimal" value="' + esc(C.lab[k] || "") + '"></div>').join("") + "</div>" : "") +
       (comps.includes("CP") ? '<label>Sangramento ativo</label><div class="chips">' + [["sim", "Sim"], ["nao", "Não"]].map(([v, t]) => '<button type="button" data-tri="sangramento" data-v="' + v + '" class="' + (C.sangramento === v ? "on" : "") + '">' + t + "</button>").join("") + "</div>" : "") +
-      '<label>Indicação clínica transfusional</label><textarea data-c="indicacao" rows="2" placeholder="Por que a transfusão está indicada">' + esc(C.indicacao) + "</textarea>" +
+      // reserva para cirurgia: o campo da indicação vira o tipo de cirurgia
+      ((urgFixa(r) || urg || p.urgencia) === "reserva" ? '<label>Tipo de cirurgia</label><textarea data-c="indicacao" rows="2" placeholder="Ex.: esplenectomia, nefrectomia, correção de hérnia">' : '<label>Indicação clínica transfusional</label><textarea data-c="indicacao" rows="2" placeholder="Por que a transfusão está indicada">') + esc(C.indicacao) + "</textarea>" +
       "<label>Primeira transfusão?</label>" + tri("primeira") +
       (C.primeira === "nao" ? '<label>Data da última transfusão, se souber</label><input type="date" data-c="ultimaTransf" value="' + esc(C.ultimaTransf) + '"><label>Teve reação transfusional?</label>' + tri("histReacao") : "") +
       '<label>Observações clínicas (opcional)</label><textarea data-c="obs" rows="2">' + esc(C.obs) + "</textarea></div>";
