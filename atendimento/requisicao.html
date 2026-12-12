@@ -57,7 +57,7 @@
   }
   window.CVH_SERVIDOR = { api: API, chamar: chamar, arquivo: arquivo };
   // versão nova publicada: aparece um aviso pequeno, lá em cima, para recarregar (o app aberto não troca sozinho de versão)
-  var VERSAO = '20261212182813';
+  var VERSAO = '20261212184254';
   // o app instalado no iPhone às vezes recarrega a página guardada: abre o endereço com a versão nova no fim, que obriga a buscar de novo
   function recarregar(v) { try { var u = new URL(location.href); u.searchParams.set('atualizado', v); location.replace(u.toString()); } catch (e) { location.reload(); } }
   if (q.get('atualizado')) { try { var u0 = new URL(location.href); u0.searchParams.delete('atualizado'); history.replaceState(history.state, '', u0.toString()); } catch (e) {} }
@@ -1636,6 +1636,9 @@ function iniciarC(r) {
   C = Object.assign({ diagnostico: p.diagnostico || "", indicacao: p.indicacao || "", histTransf: "", ultimaTransf: "", histReacao: "", obs: "", sangramento: "", tipagem: tipagemTxt(P), previsao: p.reservaPara ? String(p.reservaPara).slice(0, 16) : "",
     lab: { ht: n(H.ht != null ? H.ht : P.ht), hb: n(H.hb), plaquetas: n(H.plaquetas), tp: n(H.tp), ttpa: n(H.ttpa), fibrinogenio: n(H.fibrinogenio) } }, c, { lab: Object.assign({}, c.lab || {}) });
   if (!c.lab) C.lab = { ht: n(H.ht != null ? H.ht : P.ht), hb: n(H.hb), plaquetas: n(H.plaquetas), tp: n(H.tp), ttpa: n(H.ttpa), fibrinogenio: n(H.fibrinogenio) };
+  // receptor que já transfundiu com bolsa do CVH: já vem "não é a primeira" e a data da última (o médico veterinário pode corrigir)
+  if (r.clinico && r.clinico.histTransf) C.primeira = r.clinico.histTransf === "sim" ? "nao" : r.clinico.histTransf === "nao" ? "sim" : "";
+  else if (r.transfAnterior && r.transfAnterior.data && !C.primeira) { C.primeira = "nao"; if (!C.ultimaTransf) C.ultimaTransf = r.transfAnterior.data; }
 }
 const it = (rot, v, cls) => '<div class="' + (cls || "") + '"><span>' + rot + "</span><b" + (cls && cls.indexOf("nm") >= 0 ? ' class="nome"' : "") + ">" + esc(v || "·") + "</b></div>";
 const campo = (rot, grupo, k, v, cls) => '<div class="' + (cls || "") + '"><span>' + rot + '</span><input data-g="' + grupo + '" data-k="' + k + '" value="' + esc(v || "") + '"></div>';
