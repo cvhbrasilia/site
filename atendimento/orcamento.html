@@ -59,7 +59,7 @@
   }
   window.CVH_SERVIDOR = { api: API, chamar: chamar, arquivo: arquivo };
   // versão nova publicada: aparece um aviso pequeno, lá em cima, para recarregar (o app aberto não troca sozinho de versão)
-  var VERSAO = '20261214223902';
+  var VERSAO = '20261214223953';
   // o app instalado no iPhone às vezes recarrega a página guardada: abre o endereço com a versão nova no fim, que obriga a buscar de novo
   // atualizar o app volta para a mesma tela: o painel guarda onde estava (módulo aberto) e recarrega inteiro, com o módulo junto (Plínio, 12/12/2026)
   function recarregar(v) { var W = window; try { if (window.top && window.top !== window && window.top.location.host === location.host) W = window.top; } catch (e) { W = window; }
@@ -1665,7 +1665,7 @@ function volMostrar() { let v = +O.volume || 0; for (const x of O.itens || []) {
 const pixValor = (t) => Math.round((t - descValor()) * 100) / 100;
 // tipo do atendimento definido pelo CVH no primeiro contato, com o prazo de cada um
 function cartaoUrg() {
-  const T = { emergencia: ["Transfusão de emergência", "O pagamento tem que ser feito em até 10 minutos depois de receber este link. A bolsa sai antes da amostra, e a amostra vem depois para confirmar a tipagem e a prova de compatibilidade."],
+  const T = { emergencia: ["Transfusão de emergência", "O pagamento tem que ser feito em até 20 minutos depois de receber este link. A bolsa sai antes da amostra, e a amostra vem depois para confirmar a tipagem e a prova de compatibilidade."],
     urgente: ["Transfusão de urgência", "O pagamento tem que ser feito em até 30 minutos depois de receber este link. O CVH envia a bolsa em até 3 horas depois de receber a amostra."],
     rotina: ["Transfusão de rotina", "A data da transfusão é combinada com a clínica."], reserva: ["Reserva de bolsa para cirurgia", "A bolsa fica reservada para a cirurgia."] }[O.urgencia];
   // orçamento só de exames (sem bolsa): sem o quadro da transfusão (Plínio, 11/12/2026)
