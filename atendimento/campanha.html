@@ -59,7 +59,7 @@
   }
   window.CVH_SERVIDOR = { api: API, chamar: chamar, arquivo: arquivo };
   // versão nova publicada: aparece um aviso pequeno, lá em cima, para recarregar (o app aberto não troca sozinho de versão)
-  var VERSAO = '20261217105615';
+  var VERSAO = '20261217110532';
   // o app instalado no iPhone às vezes recarrega a página guardada: abre o endereço com a versão nova no fim, que obriga a buscar de novo
   // atualizar o app volta para a mesma tela: o painel guarda onde estava (módulo aberto) e recarrega inteiro, com o módulo junto (Plínio, 12/12/2026)
   function recarregar(v) { var W = window; try { if (window.top && window.top !== window && window.top.location.host === location.host) W = window.top; } catch (e) { W = window; }
@@ -2029,7 +2029,7 @@ const Q = new URLSearchParams(location.search), SLUG = Q.get('c') || '', PREVIA 
 const $ = (s, r) => (r || document).querySelector(s), esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let C = null, CFG = null, DIF = 0, VISTA = 'inicio', ERRO = '', URSO = false;
 const P = { pets: [], ed: 0, mod: '', grupo: null, tipo: 'coletiva', triagem: false, artes: null, aba: 'feed', qual: 'coletiva', idx: 0 };
-const MODS = { doa: ['Meu pet já doa', 'Aqui no CVH ou em outro banco de sangue.', '#A83D3D', 'Já doa'], naoPode: ['Meu pet não pode doar, mas quero ajudar', 'Por qualquer motivo, inclusive pelo porte.', '#C49A6C', 'Não pode doar'], pelucia: ['Não tenho pet, mas quero ajudar', 'Vale um ursinho de pelúcia!', '#C6B098', 'Pelúcia'] };
+const MODS = { doa: ['Meu pet já doa', 'Aqui no CVH ou em outro banco de sangue.', '#A83D3D', 'Já doa'], naoPode: ['Meu pet não pode doar, mas quero ajudar', 'Por qualquer motivo, inclusive pelo porte.', '#C49A6C', 'Não pode doar'], pelucia: ['Não tenho pet, mas quero ajudar', 'Participe com um ursinho de pelúcia no lugar do pet.', '#C6B098', 'Pelúcia'] };
 // ---------- datas (horário de Brasília) ----------
 const agora = () => Date.now() + DIF, inicioMs = () => CFG.data ? Date.parse(CFG.data + 'T' + (CFG.hora || '00:00') + ':00-03:00') : NaN;
 const dataBr = () => CFG.data ? CFG.data.split('-').reverse().slice(0, 2).join('/') : '', horaBr = () => { const [h, m] = String(CFG.hora || '').split(':'); return h ? (+h) + 'h' + (m && m !== '00' ? m : '') : ''; };
