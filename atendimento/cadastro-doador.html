@@ -59,7 +59,7 @@
   }
   window.CVH_SERVIDOR = { api: API, chamar: chamar, arquivo: arquivo };
   // versão nova publicada: aparece um aviso pequeno, lá em cima, para recarregar (o app aberto não troca sozinho de versão)
-  var VERSAO = '20261217102637';
+  var VERSAO = '20261217103556';
   // o app instalado no iPhone às vezes recarrega a página guardada: abre o endereço com a versão nova no fim, que obriga a buscar de novo
   // atualizar o app volta para a mesma tela: o painel guarda onde estava (módulo aberto) e recarrega inteiro, com o módulo junto (Plínio, 12/12/2026)
   function recarregar(v) { var W = window; try { if (window.top && window.top !== window && window.top.location.host === location.host) W = window.top; } catch (e) { W = window; }
@@ -2180,7 +2180,9 @@ async function enviar() {
   pintar(); if (erro) { irErro(); }
 }
 (async () => {
-  try { const r = await srv("cadDoadorVer", K); RESP = r.resp || null; if (r.usado) { enviado = r.nome || "doador"; TCLE = r.tcle || ""; VIG = r.vigente || []; TCLE_OK = !!r.tcleAssinado; NAOEF = !!r.naoEfetivada; TEMP = r.temp || []; } } catch (e) { $("#app").innerHTML = topo() + '<div class="cx"><p class="erro">' + esc(e.message || e) + "</p></div>"; return; }
+  try { const r = await srv("cadDoadorVer", K); RESP = r.resp || null; if (r.usado) { enviado = r.nome || "doador"; TCLE = r.tcle || ""; VIG = r.vigente || []; TCLE_OK = !!r.tcleAssinado; NAOEF = !!r.naoEfetivada; TEMP = r.temp || [];
+    // termo já assinado: o link continua aberto e leva ao termo inteiro, com a situação da triagem (Plínio, 17/12/2026)
+    if (TCLE_OK && !NAOEF && r.tcleUrl) { location.replace(r.tcleUrl); return; } } } catch (e) { $("#app").innerHTML = topo() + '<div class="cx"><p class="erro">' + esc(e.message || e) + "</p></div>"; return; }
   CVH_QUEST.estilo(); pintar();
 })();
 
