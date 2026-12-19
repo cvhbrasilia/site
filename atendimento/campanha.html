@@ -59,7 +59,7 @@
   }
   window.CVH_SERVIDOR = { api: API, chamar: chamar, arquivo: arquivo };
   // versão nova publicada: aparece um aviso pequeno, lá em cima, para recarregar (o app aberto não troca sozinho de versão)
-  var VERSAO = '20261219223521';
+  var VERSAO = '20261219223938';
   // o app instalado no iPhone às vezes recarrega a página guardada: abre o endereço com a versão nova no fim, que obriga a buscar de novo
   // atualizar o app volta para a mesma tela: o painel guarda onde estava (módulo aberto) e recarrega inteiro, com o módulo junto (Plínio, 12/12/2026)
   function recarregar(v) { var W = window; try { if (window.top && window.top !== window && window.top.location.host === location.host) W = window.top; } catch (e) { W = window; }
@@ -2120,7 +2120,7 @@ function bancoRede() {
     if (z || r) return { nome, zap: z, rede: r, redeNome: /facebook\./.test(r) ? 'Facebook' : 'Instagram' }; }
   return null;
 }
-const zapRede = (b) => /wa\.me\/\d+$/.test(b.zap) ? b.zap + '?text=' + encodeURIComponent('Olá! Vi a campanha "O próximo doador de sangue mora aí?" e quero saber se o meu pet pode ser doador de sangue.') : b.zap;
+const zapRede = (b) => /wa\.me\/\d+$/.test(b.zap) ? b.zap + '?text=' + encodeURIComponent('Olá! Vi a campanha "O próximo doador de sangue mora aí?", do CVH, banco de sangue veterinário de Brasília, e quero saber se o meu pet pode ser doador de sangue aí com vocês, já que moramos em ' + String(P.cidade || '').split(',')[0].trim() + '.') : b.zap;
 const buscarTxt = () => { const b = bancoRede(); return b ? b.nome + ', aqui na cidade: ' + (b.rede || b.zap) : buscaUrl(); };
 // ---------- datas (horário de Brasília) ----------
 const agora = () => Date.now() + DIF, inicioMs = () => CFG.data ? Date.parse(CFG.data + 'T' + (CFG.hora || '00:00') + ':00-03:00') : NaN;
