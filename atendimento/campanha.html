@@ -59,7 +59,7 @@
   }
   window.CVH_SERVIDOR = { api: API, chamar: chamar, arquivo: arquivo };
   // versão nova publicada: aparece um aviso pequeno, lá em cima, para recarregar (o app aberto não troca sozinho de versão)
-  var VERSAO = '20261219221303';
+  var VERSAO = '20261219223130';
   // o app instalado no iPhone às vezes recarrega a página guardada: abre o endereço com a versão nova no fim, que obriga a buscar de novo
   // atualizar o app volta para a mesma tela: o painel guarda onde estava (módulo aberto) e recarrega inteiro, com o módulo junto (Plínio, 12/12/2026)
   function recarregar(v) { var W = window; try { if (window.top && window.top !== window && window.top.location.host === location.host) W = window.top; } catch (e) { W = window; }
@@ -2080,7 +2080,7 @@ const Q = new URLSearchParams(location.search), SLUG = Q.get('c') || '', PREVIA 
 const $ = (s, r) => (r || document).querySelector(s), esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let C = null, CFG = null, DIF = 0, VISTA = 'inicio', ERRO = '', URSO = false;
 const P = { cidade: '', pets: [], ed: 0, mod: '', grupo: null, tipo: 'coletiva', triagem: false, artes: null, aba: 'feed', qual: 'coletiva', idx: 0 };
-const MODS = { doa: ['Meu pet já doa', 'Aqui no CVH ou em outro banco de sangue.', '#A83D3D', 'Já doa'], naoPode: ['Meu pet não pode doar, mas quero ajudar', 'Não tem o peso, a idade ou outro critério para doar.', '#C49A6C', 'Não pode doar'], naoConv: ['Meu pet não é cão nem gato', 'Jabuti, calopsita, coelho e outros pets não convencionais. Eles também querem ajudar!', '#5F130F', 'Não convencional'], dodoi: ['Meu pet está dodói', 'Está em tratamento, já precisou ou pode precisar de sangue.', '#C6B098', 'Dodói'], pelucia: ['Não tenho pet, mas quero ajudar', 'Participe com um brinquedo no lugar do pet.', '#EEE5DB', 'Brinquedo'], foraDF: ['Não moro no DF, mas quero ajudar', 'Mostre onde você mora e ajude a encontrar o banco de sangue veterinário mais perto.', '#C6B098', 'Fora do DF'] };
+const MODS = { doa: ['Meu pet já doa, mas quero ajudar', 'Aqui no CVH ou em outro banco de sangue.', '#A83D3D', 'Já doa'], naoPode: ['Meu pet não pode doar, mas quero ajudar', 'Não tem o peso, a idade ou outro critério para doar.', '#C49A6C', 'Não pode doar'], naoConv: ['Meu pet não é cão nem gato, mas quero ajudar', 'Jabuti, calopsita, coelho e outros pets não convencionais. Eles também querem ajudar!', '#5F130F', 'Não convencional'], dodoi: ['Meu pet está dodói, mas quero ajudar', 'Está em tratamento, já precisou ou pode precisar de sangue.', '#C6B098', 'Dodói'], pelucia: ['Não tenho pet, mas quero ajudar', 'Participe com um brinquedo no lugar do pet.', '#EEE5DB', 'Brinquedo'], foraDF: ['Não moro no DF, mas quero ajudar', 'Mostre onde você mora e ajude a encontrar o banco de sangue veterinário mais perto.', '#C6B098', 'Fora do DF'] };
 if (window.CVH_MARCA) delete MODS.foraDF; // por enquanto só no CVH (Plínio, 19/12/2026)
 // quem não mora no DF (19/12/2026): a cidade entra na frase e a legenda leva à busca de bancos de sangue da Special Dog (Doe Amor)
 const cidadeTxt = () => String(P.cidade || '').replace(/\s+/g, ' ').trim() || '______', temFora = () => P.pets.some((p) => p.mod === 'foraDF'), buscaUrl = () => CFG.linkBusca || 'https://www.specialdog.com/doeamor/#pontos-doacao';
