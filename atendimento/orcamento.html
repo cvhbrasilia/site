@@ -59,7 +59,7 @@
   }
   window.CVH_SERVIDOR = { api: API, chamar: chamar, arquivo: arquivo };
   // versão nova publicada: aparece um aviso pequeno, lá em cima, para recarregar (o app aberto não troca sozinho de versão)
-  var VERSAO = '20261223230817';
+  var VERSAO = '20261223232445';
   // o app instalado no iPhone às vezes recarrega a página guardada: abre o endereço com a versão nova no fim, que obriga a buscar de novo
   // atualizar o app volta para a mesma tela: o painel guarda onde estava (módulo aberto) e recarrega inteiro, com o módulo junto (Plínio, 12/12/2026)
   function recarregar(v) { var W = window; try { if (window.top && window.top !== window && window.top.location.host === location.host) W = window.top; } catch (e) { W = window; }
@@ -2500,7 +2500,7 @@ async function buscarCep(d) {
 // previsão de chegada da câmara na clínica, pela data da cirurgia (Plínio, 23/12/2026)
 let PREV = { k: "", p: null };
 function prevCir() { const p = PREV.p; if (!p) return ""; const h = (t) => new Date(t).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }), d = new Date(p.media).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit" });
-  return '<p style="margin:10px 0 0;font-size:14.5px">Previsão de chegada da câmara na clínica: <b>' + d + ", por volta das " + h(p.media) + "</b> (entre " + h(p.de) + " e " + h(p.ate) + ")." + (p.depoisDoInicio ? " Pode chegar depois do início da cirurgia. O CVH combina o horário com você." : "") + "</p>"; }
+  return '<p style="margin:10px 0 0;font-size:14.5px">Previsão de chegada da câmara na clínica: <b>' + d + ", entre " + h(p.de) + " e " + h(p.ate) + "</b>, com trânsito.</p>"; }
 async function verPrevCir() { const i = document.getElementById("c_cirurgia"), cl = ((document.getElementById("c_clinica") || {}).value || O.cadastro.clinica || O.clinica || "").trim(), v = i && i.value ? new Date(i.value) : null, k = v && !isNaN(v) ? v.toISOString() + "|" + cl : "", bx = () => document.getElementById("cirPrev");
   if (k === PREV.k) return; PREV = { k, p: null }; if (bx()) bx().innerHTML = ""; if (!k || !cl) return; try { const p = await srv("fxOrcCamPrevisao", K, { clinica: cl, proc: v.toISOString() }); if (PREV.k === k) { PREV.p = p; if (bx()) bx().innerHTML = prevCir(); } } catch (_) {} }
 document.addEventListener("change", (e) => { if (e.target && ["c_cirurgia", "c_clinica"].includes(e.target.id)) verPrevCir(); });
